@@ -391,8 +391,7 @@ function Index() {
               Comida caseira, do jeito que o almoço pede.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-primary-foreground/90">
-              Self-service e marmitex com tempero de casa na CRS 512, Asa Sul. De segunda a sábado, das 11h15 às
-              14h30.
+              Self-service e marmitex com tempero de casa.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button
