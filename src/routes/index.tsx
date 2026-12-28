@@ -10,7 +10,6 @@ import {
   Pause,
   Phone,
   Play,
-  ShoppingBag,
   Star,
   Utensils,
   Wallet,
@@ -279,6 +278,15 @@ function Index() {
                             0.26575 0.894 0.09025 0 -0.16"
                   />
                 </filter>
+                <filter id="ifood-logo-cutout" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 1
+                            0 0 0 0 1
+                            0 0 0 0 1
+                            0 1.15 0 0 -0.10"
+                  />
+                </filter>
               </defs>
             </svg>
             <span className="relative block h-14 w-32 max-w-full overflow-hidden sm:h-24 sm:w-56">
@@ -337,7 +345,17 @@ function Index() {
                 className="bg-[oklch(0.53_0.22_25)] text-[oklch(0.99_0_0)] hover:bg-[oklch(0.47_0.20_25)]"
               >
                 <a href={IFOOD_HREF} target="_blank" rel="noopener noreferrer">
-                  <ShoppingBag /> Pedir pelo iFood
+                  <span aria-hidden="true" className="relative block h-6 w-9 shrink-0 overflow-hidden">
+                    <img
+                      src="/ifood-logo.webp"
+                      alt=""
+                      width={512}
+                      height={512}
+                      className="absolute top-1/2 left-1/2 size-14 max-w-none -translate-x-1/2 -translate-y-1/2"
+                      style={{ filter: "url(#ifood-logo-cutout)" }}
+                    />
+                  </span>
+                  Pedir pelo iFood
                 </a>
               </Button>
               <Button asChild size="lg">
