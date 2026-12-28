@@ -20,6 +20,7 @@ import buffet from "@/assets/buffet-valdos.jpg.asset.json";
 import salao from "@/assets/salao-valdos.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { HORARIO_TEXTO, isOpenAt } from "@/lib/horario";
+import { CARDAPIO_SEMANAL, diaEspecialAt } from "@/lib/cardapio";
 
 const TITLE = "Valdo's Bar e Restaurante — Comida caseira na Asa Sul, Brasília";
 const DESCRIPTION =
@@ -260,6 +261,58 @@ function AvaliacoesCarousel() {
   );
 }
 
+function CardapioSemanal() {
+  const [diaAtual, setDiaAtual] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const update = () => setDiaAtual(diaEspecialAt(new Date())?.weekday);
+    update();
+    const timer = window.setInterval(update, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <section id="cardapio" className="border-y border-border bg-card">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Cardápio semanal</p>
+          <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Pratos especiais da semana.</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            De segunda a sexta, o nosso self-service tem um especial diferente para o seu almoço.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {CARDAPIO_SEMANAL.map((item) => {
+            const hoje = item.weekday === diaAtual;
+            return (
+              <article
+                key={item.weekday}
+                className={`flex min-h-40 flex-col rounded-2xl border p-5 ${hoje ? "border-primary bg-primary text-primary-foreground shadow-md" : "border-border bg-background"}`}
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-sans text-base font-semibold">{item.dia}</h3>
+                  {hoje && (
+                    <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+                      Hoje
+                    </span>
+                  )}
+                </div>
+                <ul className="mt-4 grid gap-2">
+                  {item.pratos.map((prato) => (
+                    <li key={prato} className="text-lg font-medium leading-snug">
+                      {prato}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -304,6 +357,9 @@ function Index() {
           <nav className="flex items-center gap-2 text-sm font-medium text-primary-foreground sm:gap-6">
             <a href="#comida" className="hidden hover:underline sm:inline">
               A comida
+            </a>
+            <a href="#cardapio" className="whitespace-nowrap hover:underline">
+              Cardápio
             </a>
             <a href="#avaliacoes" className="hidden hover:underline sm:inline">
               Avaliações
@@ -426,6 +482,8 @@ function Index() {
             className="aspect-4/3 w-full rounded-2xl object-cover"
           />
         </section>
+
+        <CardapioSemanal />
 
         <section id="avaliacoes" className="bg-secondary text-secondary-foreground">
           <div className="mx-auto max-w-6xl px-5 py-20">
