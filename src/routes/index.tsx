@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clock, MapPin, Navigation, Phone, Star, Utensils, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import buffet from "@/assets/buffet.jpg";
-import heroSalao from "@/assets/hero-salao.jpg";
-import pratoCaseiro from "@/assets/prato-caseiro.jpg";
+import buffet from "@/assets/buffet-valdos.jpg.asset.json";
+import salao from "@/assets/salao-valdos.jpg.asset.json";
+import logo from "@/assets/valdos-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { HORARIO_TEXTO, isOpenAt } from "@/lib/horario";
 
@@ -31,6 +31,7 @@ export const Route = createFileRoute("/")({
 const ENDERECO = "Asa Sul CRS 512, Loja 61 — Asa Sul, Brasília - DF, 70361-525";
 const TELEFONE = "(61) 99943-0796";
 const TEL_HREF = "tel:+5561999430796";
+const INSTAGRAM_HREF = "https://www.instagram.com/valdosrestaurante/";
 const ROTA_HREF =
   "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent("Valdo's Bar e Restaurante, CRS 512 Loja 61, Asa Sul, Brasília - DF");
@@ -67,7 +68,7 @@ function StatusAberto() {
       data-testid="status-aberto"
       className="inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1 text-sm font-medium text-foreground"
     >
-      <span className={`size-2 rounded-full ${aberto ? "bg-secondary" : "bg-primary"}`} />
+      <span className={`size-2 rounded-full ${aberto ? "bg-accent" : "bg-primary"}`} />
       {aberto ? "Aberto agora · fecha às 14h30" : "Fechado agora · abre às 11h15"}
     </span>
   );
@@ -78,8 +79,8 @@ function Index() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="absolute inset-x-0 top-0 z-20">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-5">
-          <a href="#topo" className="min-w-0 truncate font-display text-2xl font-semibold text-primary-foreground">
-            Valdo's
+          <a href="#topo" className="min-w-0">
+            <img src={logo.url} alt="Valdo's Restaurante" width={1081} height={387} className="h-10 w-auto" />
           </a>
           <nav className="flex items-center gap-6 text-sm font-medium text-primary-foreground">
             <a href="#comida" className="hidden hover:underline sm:inline">
@@ -87,6 +88,14 @@ function Index() {
             </a>
             <a href="#avaliacoes" className="hidden hover:underline sm:inline">
               Avaliações
+            </a>
+            <a
+              href={INSTAGRAM_HREF}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden hover:underline sm:inline"
+            >
+              Instagram
             </a>
             <Button asChild size="sm">
               <a href="#visite">Como chegar</a>
@@ -98,8 +107,8 @@ function Index() {
       <main id="topo">
         <section className="relative isolate flex min-h-[88vh] items-end overflow-hidden">
           <img
-            src={heroSalao}
-            alt="Salão do Valdo's com mesas de madeira e buffet self-service"
+            src={salao.url}
+            alt="Salão do Valdo's com mesas de madeira, bancos estofados e luminárias amarelas"
             width={1792}
             height={1008}
             fetchPriority="high"
@@ -176,24 +185,14 @@ function Index() {
               ))}
             </ul>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <img
-              src={pratoCaseiro}
-              alt="Prato caseiro com arroz, feijão, bife acebolado e salada"
-              width={1152}
-              height={1440}
-              loading="lazy"
-              className="aspect-4/5 w-full rounded-2xl object-cover"
-            />
-            <img
-              src={buffet}
-              alt="Buffet self-service com pratos quentes e saladas"
-              width={1152}
-              height={1440}
-              loading="lazy"
-              className="mt-10 aspect-4/5 w-full rounded-2xl object-cover"
-            />
-          </div>
+          <img
+            src={buffet.url}
+            alt="Buffet self-service do Valdo's com pratos quentes, saladas e frutas"
+            width={1792}
+            height={1008}
+            loading="lazy"
+            className="aspect-4/3 w-full rounded-2xl object-cover"
+          />
         </section>
 
         <section id="avaliacoes" className="bg-secondary text-secondary-foreground">
@@ -246,6 +245,11 @@ function Index() {
                   <Phone /> Ligar
                 </a>
               </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer">
+                  @valdosrestaurante no Instagram
+                </a>
+              </Button>
             </div>
           </div>
         </section>
@@ -253,7 +257,10 @@ function Index() {
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-8 text-sm text-muted-foreground">
-          Valdo's Bar e Restaurante · CRS 512, Loja 61 — Asa Sul, Brasília - DF
+          Valdo's Bar e Restaurante · CRS 512, Loja 61 — Asa Sul, Brasília - DF ·{" "}
+          <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            Instagram
+          </a>
         </div>
       </footer>
     </div>
