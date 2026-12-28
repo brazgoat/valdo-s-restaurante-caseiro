@@ -462,17 +462,17 @@ function Index() {
         </section>
 
         <section className="border-b border-border bg-card">
-          <div className="mx-auto grid max-w-6xl gap-9 px-5 py-12 md:grid-cols-3 md:py-16">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-11 md:grid-cols-3 md:py-14">
             {[
               { Icon: Clock, titulo: "Horário", texto: HORARIO_TEXTO },
               { Icon: MapPin, titulo: "Endereço", texto: "CRS 512, Loja 61 — Asa Sul, Brasília" },
-              { Icon: Wallet, titulo: "Preço do quilo", texto: "R$ 66,90/kg", destaque: true },
-            ].map(({ Icon, titulo, texto, destaque }) => (
+              { Icon: Wallet, titulo: "Preço do quilo", texto: "R$ 66,90/kg" },
+            ].map(({ Icon, titulo, texto }) => (
               <div key={titulo} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4">
-                <Icon className="mt-1 size-7 shrink-0 text-primary sm:size-8" />
+                <Icon className="mt-1 size-7 shrink-0 text-primary" />
                 <div className="min-w-0">
-                  <h2 className="text-xl font-semibold lg:text-2xl">{titulo}</h2>
-                  <p className={destaque ? "mt-2 font-sans text-3xl font-bold leading-tight text-primary sm:text-4xl" : "mt-2 text-lg leading-relaxed text-foreground lg:text-xl"}>{texto}</p>
+                  <h2 className="text-xl font-semibold">{titulo}</h2>
+                  <p className="mt-2 text-[1.0625rem] leading-relaxed text-foreground">{texto}</p>
                 </div>
               </div>
             ))}
