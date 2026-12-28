@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, MapPin, Navigation, Phone, Star, Utensils, Wallet } from "lucide-react";
+import { Clock, Instagram, MapPin, Navigation, Phone, Star, Utensils, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import buffet from "@/assets/buffet-valdos.jpg.asset.json";
@@ -141,6 +141,11 @@ function Index() {
                   <Phone /> {TELEFONE}
                 </a>
               </Button>
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer">
+                  <Instagram /> Siga no Instagram
+                </a>
+              </Button>
             </div>
           </div>
         </section>
@@ -245,9 +250,9 @@ function Index() {
                   <Phone /> Ligar
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                 <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer">
-                  @valdosrestaurante no Instagram
+                  <Instagram /> Acompanhe o Valdo's no Instagram
                 </a>
               </Button>
             </div>
@@ -257,10 +262,7 @@ function Index() {
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-8 text-sm text-muted-foreground">
-          Valdo's Bar e Restaurante · CRS 512, Loja 61 — Asa Sul, Brasília - DF ·{" "}
-          <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer" className="underline underline-offset-4">
-            Instagram
-          </a>
+          Valdo's Bar e Restaurante · CRS 512, Loja 61 — Asa Sul, Brasília - DF
         </div>
       </footer>
     </div>
