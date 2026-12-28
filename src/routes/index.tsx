@@ -525,7 +525,7 @@ function Index() {
         <section id="visite" className="mx-auto max-w-6xl px-5 py-20">
           <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 sm:p-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-12">
             <div className="lg:self-end">
-              <h2 className="text-4xl font-semibold sm:text-5xl">Venha conhecer.</h2>
+              <h2 className="text-4xl font-semibold sm:text-5xl">Venha conhecer!</h2>
               <p className="mt-4 text-lg text-muted-foreground">
                 Conheça o nosso espaço e venha almoçar com a gente.
               </p>
