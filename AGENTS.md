@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Single-page site: the whole home page lives in src/routes/index.tsx; business rules (e.g. opening hours) live in src/lib with a test in src/test. Why: one source of truth for facts shown in several sections.
