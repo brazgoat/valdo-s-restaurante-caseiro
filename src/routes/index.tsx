@@ -24,7 +24,7 @@ import { CARDAPIO_SEMANAL, diaEspecialAt } from "@/lib/cardapio";
 
 const TITLE = "Valdo's Bar e Restaurante — Comida caseira na Asa Sul, Brasília";
 const DESCRIPTION =
-  "Self-service de comida caseira na CRS 512, Asa Sul. Almoço de segunda a sábado, das 11h15 às 14h30. Veja como chegar.";
+  "Self-service e marmitex de comida caseira na CRS 512, Asa Sul. Almoço de segunda a sábado, das 11h15 às 14h30. Veja como chegar.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -391,7 +391,7 @@ function Index() {
               Comida caseira, do jeito que o almoço pede.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-primary-foreground/90">
-              Self-service com tempero de casa na CRS 512, Asa Sul. De segunda a sábado, das 11h15 às
+              Self-service e marmitex com tempero de casa na CRS 512, Asa Sul. De segunda a sábado, das 11h15 às
               14h30.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -456,15 +456,16 @@ function Index() {
             <p className="text-sm font-semibold uppercase tracking-widest text-primary">A comida</p>
             <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Arroz, feijão e tempero de verdade.</h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              No Valdo's você monta o seu prato no self-service: a comida do dia a dia, bem temperada e
-              leve no sal, saindo fresquinha na hora do almoço. Bom, barato e sem espera.
+              No Valdo's você monta o seu prato no self-service ou escolhe um marmitex para levar. Comida
+              do dia a dia, bem temperada e leve no sal, saindo fresquinha na hora do almoço. Bom,
+              barato e sem espera.
             </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {[
                 "Self-service por quilo",
                 "Ambiente reformado e climatizado",
                 "Acessível para todos",
-                "No local, para viagem ou entrega",
+                "Marmitex para viagem ou entrega",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-3 font-medium">
                   <Utensils className="size-5 shrink-0 text-primary" />
@@ -485,7 +486,7 @@ function Index() {
             <div className="max-w-xl">
               <h3 className="text-2xl font-semibold sm:text-3xl">Confira nosso cardápio no iFood.</h3>
               <p className="mt-2 text-muted-foreground">
-                Consulte as opções e os preços disponíveis para delivery e peça sua comida caseira sem sair de casa.
+                Confira as opções e os preços de marmitex disponíveis para delivery e peça sua comida caseira sem sair de casa.
               </p>
             </div>
             <Button
