@@ -308,34 +308,6 @@ function CardapioSemanal() {
             );
           })}
         </div>
-        <div className="mt-8 flex flex-col gap-6 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div className="max-w-xl">
-            <h3 className="text-2xl font-semibold sm:text-3xl">Confira nosso cardápio no iFood.</h3>
-            <p className="mt-2 text-muted-foreground">
-              Consulte as opções e os preços disponíveis para delivery e peça sua comida caseira sem sair de casa.
-            </p>
-          </div>
-          <Button
-            asChild
-            size="lg"
-            className="w-full shrink-0 bg-[oklch(0.53_0.22_25)] text-[oklch(0.99_0_0)] hover:bg-[oklch(0.47_0.20_25)] sm:w-auto"
-          >
-            <a href={IFOOD_HREF} target="_blank" rel="noopener noreferrer">
-              <span aria-hidden="true" className="relative block h-6 w-9 shrink-0 overflow-hidden">
-                <img
-                  src="/ifood-logo.webp"
-                  alt=""
-                  width={512}
-                  height={512}
-                  className="absolute top-1/2 left-1/2 size-14 max-w-none -translate-x-1/2 -translate-y-1/2"
-                  style={{ filter: "url(#ifood-logo-cutout)" }}
-                  loading="lazy"
-                />
-              </span>
-              Ver cardápio no iFood
-            </a>
-          </Button>
-        </div>
       </div>
     </section>
   );
@@ -509,6 +481,34 @@ function Index() {
             loading="lazy"
             className="aspect-4/3 w-full rounded-2xl object-cover"
           />
+          <div className="flex flex-col gap-6 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:col-span-2">
+            <div className="max-w-xl">
+              <h3 className="text-2xl font-semibold sm:text-3xl">Confira nosso cardápio no iFood.</h3>
+              <p className="mt-2 text-muted-foreground">
+                Consulte as opções e os preços disponíveis para delivery e peça sua comida caseira sem sair de casa.
+              </p>
+            </div>
+            <Button
+              asChild
+              size="lg"
+              className="w-full shrink-0 bg-[oklch(0.53_0.22_25)] text-[oklch(0.99_0_0)] hover:bg-[oklch(0.47_0.20_25)] sm:w-auto"
+            >
+              <a href={IFOOD_HREF} target="_blank" rel="noopener noreferrer">
+                <span aria-hidden="true" className="relative block h-6 w-9 shrink-0 overflow-hidden">
+                  <img
+                    src="/ifood-logo.webp"
+                    alt=""
+                    width={512}
+                    height={512}
+                    className="absolute top-1/2 left-1/2 size-14 max-w-none -translate-x-1/2 -translate-y-1/2"
+                    style={{ filter: "url(#ifood-logo-cutout)" }}
+                    loading="lazy"
+                  />
+                </span>
+                Ver cardápio no iFood
+              </a>
+            </Button>
+          </div>
         </section>
 
         <CardapioSemanal />
