@@ -466,7 +466,7 @@ function Index() {
             {[
               { Icon: Clock, titulo: "Horário", texto: HORARIO_TEXTO },
               { Icon: MapPin, titulo: "Endereço", texto: "CRS 512, Loja 61 — Asa Sul, Brasília" },
-              { Icon: Wallet, titulo: "Preço", texto: "R$ 20–40 por pessoa" },
+              { Icon: Wallet, titulo: "Preço", texto: "R$ 66,90/kg" },
             ].map(({ Icon, titulo, texto }) => (
               <div key={titulo} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
                 <Icon className="mt-1 size-6 shrink-0 text-primary" />
