@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import useEmblaCarousel from "embla-carousel-react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -123,12 +124,17 @@ function StatusAberto() {
 }
 
 function AvaliacoesCarousel() {
+  const [carouselRef, api] = useEmblaCarousel({
+    loop: true,
+    align: "start",
+    slidesToScroll: 1,
+    duration: 25,
+  });
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [focused, setFocused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
-  const total = AVALIACOES.length;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -139,12 +145,28 @@ function AvaliacoesCarousel() {
   }, []);
 
   useEffect(() => {
-    if (paused || hovered || focused || reduceMotion) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % total), 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, hovered, focused, reduceMotion, total]);
+    if (!api) return;
+    const updateIndex = () => setIndex(api.selectedScrollSnap());
+    const startDrag = () => setDragging(true);
+    const endDrag = () => setDragging(false);
+    updateIndex();
+    api.on("select", updateIndex);
+    api.on("reInit", updateIndex);
+    api.on("pointerDown", startDrag);
+    api.on("pointerUp", endDrag);
+    return () => {
+      api.off("select", updateIndex);
+      api.off("reInit", updateIndex);
+      api.off("pointerDown", startDrag);
+      api.off("pointerUp", endDrag);
+    };
+  }, [api]);
 
-  const visible = [0, 1, 2].map((offset) => AVALIACOES[(index + offset) % total]);
+  useEffect(() => {
+    if (!api || paused || dragging || focused || reduceMotion) return;
+    const timer = window.setTimeout(() => api.scrollNext(), 3200);
+    return () => window.clearTimeout(timer);
+  }, [api, index, paused, dragging, focused, reduceMotion]);
 
   return (
     <div
@@ -152,25 +174,41 @@ function AvaliacoesCarousel() {
       role="region"
       aria-label="Carrossel de avaliações selecionadas"
       aria-roledescription="carrossel"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
+      onFocusCapture={(event) => {
+        if (event.target.matches(":focus-visible")) setFocused(true);
+      }}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          api?.scrollPrev(reduceMotion);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          api?.scrollNext(reduceMotion);
+        }
+      }}
     >
-      <div className="grid gap-6 md:grid-cols-3" aria-live={paused || reduceMotion ? "polite" : "off"}>
-        {visible.map((a, offset) => (
-          <figure
-            key={a.nome}
-            className={`min-h-52 flex-col justify-between rounded-2xl bg-background/10 p-6 ${offset === 0 ? "flex" : "hidden md:flex"}`}
-          >
-            <blockquote className="text-lg leading-relaxed">“{a.texto}”</blockquote>
-            <figcaption className="mt-4 text-sm font-semibold text-secondary-foreground/80">
-              {a.nome}
-            </figcaption>
-          </figure>
-        ))}
+      <div ref={carouselRef} className="overflow-hidden">
+        <div className="-ml-6 flex touch-pan-y" aria-live={paused || reduceMotion ? "polite" : "off"}>
+          {AVALIACOES.map((a, i) => (
+            <div
+              key={a.nome}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} de ${AVALIACOES.length}`}
+              className="flex min-w-0 shrink-0 grow-0 basis-full pl-6 md:basis-1/3"
+            >
+              <figure className="flex min-h-52 flex-1 flex-col justify-between rounded-2xl bg-background/10 p-6">
+                <blockquote className="text-lg leading-relaxed">“{a.texto}”</blockquote>
+                <figcaption className="mt-4 text-sm font-semibold text-secondary-foreground/80">
+                  {a.nome}
+                </figcaption>
+              </figure>
+            </div>
+          ))}
+        </div>
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1" aria-label="Escolher avaliação">
@@ -180,10 +218,10 @@ function AvaliacoesCarousel() {
               type="button"
               aria-label={`Ver avaliação de ${a.nome}`}
               aria-current={index === i ? "true" : undefined}
-              onClick={() => setIndex(i)}
+              onClick={() => api?.scrollTo(i, reduceMotion)}
               className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-accent"
             >
-              <span className={`size-2 rounded-full ${index === i ? "bg-accent" : "bg-secondary-foreground/40"}`} />
+              <span className={`size-2 rounded-full transition-colors ${index === i ? "bg-accent" : "bg-secondary-foreground/40"}`} />
             </button>
           ))}
         </div>
@@ -191,7 +229,7 @@ function AvaliacoesCarousel() {
           <button
             type="button"
             aria-label="Avaliação anterior"
-            onClick={() => setIndex((current) => (current + total - 1) % total)}
+            onClick={() => api?.scrollPrev(reduceMotion)}
             className="grid size-10 place-items-center rounded-full border border-secondary-foreground/30 hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-accent"
           >
             <ChevronLeft className="size-5" />
@@ -209,7 +247,7 @@ function AvaliacoesCarousel() {
           <button
             type="button"
             aria-label="Próxima avaliação"
-            onClick={() => setIndex((current) => (current + 1) % total)}
+            onClick={() => api?.scrollNext(reduceMotion)}
             className="grid size-10 place-items-center rounded-full bg-accent text-accent-foreground hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-accent"
           >
             <ChevronRight className="size-5" />
@@ -226,14 +264,31 @@ function Index() {
       <header className="absolute inset-x-0 top-0 z-20">
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-4 sm:gap-4 sm:px-5 sm:py-5">
           <a href="#topo" className="min-w-0">
-            <img
-              src="/valdos-logo-oficial.webp"
-              alt="Valdo's Restaurante"
-              width={150}
-              height={150}
-              className="size-20 max-w-full rounded-lg object-contain shadow-lg sm:size-36"
-              fetchPriority="high"
-            />
+            {/* Make the original dark pixels transparent without redrawing the official wordmark. */}
+            <svg aria-hidden="true" className="absolute size-0" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="valdos-logo-cutout" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    type="matrix"
+                    values="0 0 0 0 0.98
+                            0 0 0 0 0.97
+                            0 0 0 0 0.94
+                            0.26575 0.894 0.09025 0 -0.16"
+                  />
+                </filter>
+              </defs>
+            </svg>
+            <span className="relative block h-14 w-32 max-w-full overflow-hidden sm:h-24 sm:w-56">
+              <img
+                src="/valdos-logo-oficial.webp"
+                alt="Valdo's Restaurante"
+                width={150}
+                height={150}
+                className="absolute left-0 top-1/2 h-auto w-full -translate-y-1/2"
+                style={{ filter: "url(#valdos-logo-cutout) drop-shadow(0 2px 3px oklch(0.12 0 0 / 0.8))" }}
+                fetchPriority="high"
+              />
+            </span>
           </a>
           <nav className="flex items-center gap-2 text-sm font-medium text-primary-foreground sm:gap-6">
             <a href="#comida" className="hidden hover:underline sm:inline">
