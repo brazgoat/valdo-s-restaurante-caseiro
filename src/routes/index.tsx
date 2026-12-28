@@ -10,6 +10,7 @@ import {
   Pause,
   Phone,
   Play,
+  ShoppingBag,
   Star,
   Utensils,
   Wallet,
@@ -45,6 +46,8 @@ const ENDERECO = "Asa Sul CRS 512, Loja 61 — Asa Sul, Brasília - DF, 70361-52
 const TELEFONE = "(61) 99943-0796";
 const TEL_HREF = "tel:+5561999430796";
 const INSTAGRAM_HREF = "https://www.instagram.com/valdosrestaurante/";
+const IFOOD_HREF =
+  "https://www.ifood.com.br/delivery/brasilia-df/valdos-restaurante-asa-sul/2721eafa-5946-4743-966a-ccc7f5f0efb8";
 const ROTA_HREF =
   "https://www.google.com/maps/dir/?api=1&destination=" +
   encodeURIComponent("Valdo's Bar e Restaurante, CRS 512 Loja 61, Asa Sul, Brasília - DF");
@@ -297,19 +300,6 @@ function Index() {
             <a href="#avaliacoes" className="hidden hover:underline sm:inline">
               Avaliações
             </a>
-            <a
-              href={INSTAGRAM_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir Instagram do Valdo's em nova aba"
-              className="inline-flex items-center gap-1.5 rounded-md border border-primary-foreground/50 px-2.5 py-2 text-xs transition-colors hover:bg-primary-foreground/10 sm:text-sm"
-            >
-              <Instagram className="size-4" />
-              Instagram
-            </a>
-            <Button asChild size="sm">
-              <a href="#visite">Como chegar</a>
-            </Button>
           </nav>
         </div>
       </header>
@@ -341,6 +331,15 @@ function Index() {
               14h30.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="bg-[oklch(0.53_0.22_25)] text-[oklch(0.99_0_0)] hover:bg-[oklch(0.47_0.20_25)]"
+              >
+                <a href={IFOOD_HREF} target="_blank" rel="noopener noreferrer">
+                  <ShoppingBag /> Pedir pelo iFood
+                </a>
+              </Button>
               <Button asChild size="lg">
                 <a href={ROTA_HREF} target="_blank" rel="noreferrer">
                   <Navigation /> Como chegar
@@ -449,11 +448,6 @@ function Index() {
               <Button asChild size="lg" variant="outline">
                 <a href={TEL_HREF}>
                   <Phone /> Ligar
-                </a>
-              </Button>
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer">
-                  <Instagram /> Acompanhe o Valdo's no Instagram
                 </a>
               </Button>
             </div>
