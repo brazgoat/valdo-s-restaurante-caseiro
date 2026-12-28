@@ -92,9 +92,11 @@ function Index() {
             <a
               href={INSTAGRAM_HREF}
               target="_blank"
-              rel="noreferrer"
-              className="hidden hover:underline sm:inline"
+              rel="noopener noreferrer"
+              aria-label="Abrir Instagram do Valdo's em nova aba"
+              className="inline-flex items-center gap-1.5 rounded-md border border-primary-foreground/50 px-2.5 py-2 text-xs transition-colors hover:bg-primary-foreground/10 sm:text-sm"
             >
+              <Instagram className="size-4" />
               Instagram
             </a>
             <Button asChild size="sm">
