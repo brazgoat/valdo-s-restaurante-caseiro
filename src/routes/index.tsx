@@ -100,7 +100,7 @@ function Index() {
               Instagram
             </a>
             <Button asChild size="sm">
-              <a href="#visite">Como chegar</a>
+              <a href={ROTA_HREF} target="_blank" rel="noreferrer">Como chegar</a>
             </Button>
           </nav>
         </div>
@@ -155,8 +155,8 @@ function Index() {
         <section className="border-b border-border bg-card">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-3">
             {[
-              { Icon: Clock, titulo: "Horário", texto: HORARIO_TEXTO },
-              { Icon: MapPin, titulo: "Endereço", texto: "CRS 512, Loja 61 — Asa Sul, Brasília" },
+              { Icon: Clock, titulo: "Horário", texto: `${HORARIO_TEXTO}. Fechado aos domingos.` },
+              { Icon: MapPin, titulo: "Endereço", texto: ENDERECO },
               { Icon: Wallet, titulo: "Preço", texto: "R$ 20–40 por pessoa" },
             ].map(({ Icon, titulo, texto }) => (
               <div key={titulo} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
@@ -218,53 +218,11 @@ function Index() {
             </div>
           </div>
         </section>
-
-        <section id="visite" className="mx-auto max-w-6xl px-5 py-20">
-          <div className="rounded-3xl border border-border bg-card p-8 sm:p-12">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Visite</p>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Venha almoçar com a gente.</h2>
-            <dl className="mt-8 grid gap-8 sm:grid-cols-3">
-              <div>
-                <dt className="font-semibold">Endereço</dt>
-                <dd className="mt-1 text-muted-foreground">{ENDERECO}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Horário</dt>
-                <dd className="mt-1 text-muted-foreground">{HORARIO_TEXTO}. Fechado aos domingos.</dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Telefone</dt>
-                <dd className="mt-1">
-                  <a href={TEL_HREF} className="text-primary underline-offset-4 hover:underline">
-                    {TELEFONE}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <a href={ROTA_HREF} target="_blank" rel="noreferrer">
-                  <Navigation /> Abrir rota no Google Maps
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={TEL_HREF}>
-                  <Phone /> Ligar
-                </a>
-              </Button>
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <a href={INSTAGRAM_HREF} target="_blank" rel="noreferrer">
-                  <Instagram /> Acompanhe o Valdo's no Instagram
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-8 text-sm text-muted-foreground">
-          Valdo's Bar e Restaurante · CRS 512, Loja 61 — Asa Sul, Brasília - DF
+          Valdo's Bar e Restaurante
         </div>
       </footer>
     </div>
