@@ -1,10 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Instagram, MapPin, Navigation, Phone, Star, Utensils, Wallet } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Instagram,
+  MapPin,
+  Navigation,
+  Pause,
+  Phone,
+  Play,
+  Star,
+  Utensils,
+  Wallet,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 
 import buffet from "@/assets/buffet-valdos.jpg.asset.json";
 import salao from "@/assets/salao-valdos.jpg.asset.json";
-import logo from "@/assets/valdos-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { HORARIO_TEXTO, isOpenAt } from "@/lib/horario";
 
@@ -52,6 +64,42 @@ const AVALIACOES = [
     texto:
       "Ficou maravilhoso: o toque rústico, o ar-condicionado, o espaço para circulação, até a acessibilidade foi vista. A comida é muito bem temperada.",
   },
+  {
+    nome: "Izabella Iglesias",
+    texto: "Lugar bem aconchegante com comida muito boa e bem temperada e preço bem justo! O básico que atende muito. Recomendo demais",
+  },
+  {
+    nome: "Mateus Gonçalves",
+    texto: "Uma excelente opção na Asa Sul, restaurante com comida honesta e preço bom. Atendimento é muito bom e espaço é bem agradável.",
+  },
+  {
+    nome: "Leniomar Oliveira Morais",
+    texto: "Comida simples e gostosa, tempero na medida, boas opções, dá pra montar um bom prato.",
+  },
+  {
+    nome: "Hadassa Lopes",
+    texto: "Comida muito gostosa atendimento maravilhoso.",
+  },
+  {
+    nome: "Nillo Trindade",
+    texto: "A comida sempre ótima, muito caprichosos e atendimento excelente. Recomendo!",
+  },
+  {
+    nome: "CB SEM RODEIOS",
+    texto: "Em conta. E você come bem",
+  },
+  {
+    nome: "Joaquim Lopes Barbosa Filho",
+    texto: "Achei incrível, ambiente agradavel. Comida de primeira com preço em conta!!!!!",
+  },
+  {
+    nome: "Marília Marques",
+    texto: "Ótima comida e atendimento",
+  },
+  {
+    nome: "livros daiber",
+    texto: "Muito bom e preços justos.",
+  },
 ];
 
 function StatusAberto() {
@@ -74,15 +122,120 @@ function StatusAberto() {
   );
 }
 
+function AvaliacoesCarousel() {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const total = AVALIACOES.length;
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (paused || hovered || focused || reduceMotion) return;
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % total), 6000);
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, focused, reduceMotion, total]);
+
+  const visible = [0, 1, 2].map((offset) => AVALIACOES[(index + offset) % total]);
+
+  return (
+    <div
+      className="mt-10"
+      role="region"
+      aria-label="Carrossel de avaliações selecionadas"
+      aria-roledescription="carrossel"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
+      <div className="grid gap-6 md:grid-cols-3" aria-live={paused || reduceMotion ? "polite" : "off"}>
+        {visible.map((a, offset) => (
+          <figure
+            key={a.nome}
+            className={`min-h-52 flex-col justify-between rounded-2xl bg-background/10 p-6 ${offset === 0 ? "flex" : "hidden md:flex"}`}
+          >
+            <blockquote className="text-lg leading-relaxed">“{a.texto}”</blockquote>
+            <figcaption className="mt-4 text-sm font-semibold text-secondary-foreground/80">
+              {a.nome}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1" aria-label="Escolher avaliação">
+          {AVALIACOES.map((a, i) => (
+            <button
+              key={a.nome}
+              type="button"
+              aria-label={`Ver avaliação de ${a.nome}`}
+              aria-current={index === i ? "true" : undefined}
+              onClick={() => setIndex(i)}
+              className="grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <span className={`size-2 rounded-full ${index === i ? "bg-accent" : "bg-secondary-foreground/40"}`} />
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Avaliação anterior"
+            onClick={() => setIndex((current) => (current + total - 1) % total)}
+            className="grid size-10 place-items-center rounded-full border border-secondary-foreground/30 hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          {!reduceMotion && (
+            <button
+              type="button"
+              aria-label={paused ? "Retomar carrossel" : "Pausar carrossel"}
+              onClick={() => setPaused((current) => !current)}
+              className="grid size-10 place-items-center rounded-full border border-secondary-foreground/30 hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="Próxima avaliação"
+            onClick={() => setIndex((current) => (current + 1) % total)}
+            className="grid size-10 place-items-center rounded-full bg-accent text-accent-foreground hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="absolute inset-x-0 top-0 z-20">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-5">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-4 sm:gap-4 sm:px-5 sm:py-5">
           <a href="#topo" className="min-w-0">
-            <img src={logo.url} alt="Valdo's Restaurante" width={1081} height={387} className="h-10 w-auto" />
+            <img
+              src="/valdos-logo-oficial.webp"
+              alt="Valdo's Restaurante"
+              width={150}
+              height={150}
+              className="size-20 max-w-full rounded-lg object-contain shadow-lg sm:size-36"
+              fetchPriority="high"
+            />
           </a>
-          <nav className="flex items-center gap-6 text-sm font-medium text-primary-foreground">
+          <nav className="flex items-center gap-2 text-sm font-medium text-primary-foreground sm:gap-6">
             <a href="#comida" className="hidden hover:underline sm:inline">
               A comida
             </a>
@@ -117,7 +270,7 @@ function Index() {
             className="absolute inset-0 -z-20 size-full object-cover"
           />
           <div className="absolute inset-0 -z-10 bg-linear-to-t from-foreground/90 via-foreground/55 to-foreground/40" />
-          <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-32 text-primary-foreground">
+          <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-36 text-primary-foreground sm:pt-48">
             <div className="flex flex-wrap items-center gap-3">
               <StatusAberto />
               <span className="inline-flex items-center gap-1.5 text-sm font-medium">
@@ -206,16 +359,7 @@ function Index() {
           <div className="mx-auto max-w-6xl px-5 py-20">
             <p className="text-sm font-semibold uppercase tracking-widest text-accent">Avaliações no Google</p>
             <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Quem almoça, volta.</h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {AVALIACOES.map((a) => (
-                <figure key={a.nome} className="rounded-2xl bg-background/10 p-6">
-                  <blockquote className="text-lg leading-relaxed">“{a.texto}”</blockquote>
-                  <figcaption className="mt-4 text-sm font-semibold text-secondary-foreground/80">
-                    {a.nome}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <AvaliacoesCarousel />
           </div>
         </section>
 
