@@ -481,6 +481,35 @@ function Index() {
             loading="lazy"
             className="aspect-4/3 w-full rounded-2xl object-cover"
           />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-2" role="group" aria-label="Fotos dos pratos do Valdo's">
+            <img
+              src="/prato-valdos-1.webp"
+              alt="Prato do Valdo's com arroz, saladas e gratinado"
+              width={803}
+              height={822}
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-contain"
+            />
+            <img
+              src="/prato-valdos-2.webp"
+              alt="Prato do Valdo's com arroz, feijão, carne e salada"
+              width={870}
+              height={854}
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-contain"
+            />
+            <img
+              src="/prato-valdos-3.webp"
+              alt="Feijoada do Valdo's com arroz, couve, farofa e laranja"
+              width={864}
+              height={861}
+              loading="lazy"
+              decoding="async"
+              className="aspect-square w-full rounded-2xl object-contain"
+            />
+          </div>
           <div className="flex flex-col gap-6 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:col-span-2">
             <div className="max-w-xl">
               <h3 className="text-2xl font-semibold sm:text-3xl">Confira nosso cardápio no iFood.</h3>
