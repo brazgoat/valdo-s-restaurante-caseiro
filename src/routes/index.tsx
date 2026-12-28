@@ -523,38 +523,59 @@ function Index() {
         </section>
 
         <section id="visite" className="mx-auto max-w-6xl px-5 py-20">
-          <div className="rounded-3xl border border-border bg-card p-8 sm:p-12">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Visite</p>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">Venha almoçar com a gente.</h2>
-            <dl className="mt-8 grid gap-8 sm:grid-cols-3">
-              <div>
-                <dt className="font-semibold">Endereço</dt>
-                <dd className="mt-1 text-muted-foreground">{ENDERECO}</dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Horário</dt>
-                <dd className="mt-1 text-muted-foreground">{HORARIO_TEXTO}. Fechado aos domingos.</dd>
-              </div>
-              <div>
-                <dt className="font-semibold">Telefone</dt>
-                <dd className="mt-1">
-                  <a href={TEL_HREF} className="text-primary underline-offset-4 hover:underline">
-                    {TELEFONE}
+          <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 sm:p-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-12">
+            <div className="lg:self-end">
+              <h2 className="text-4xl font-semibold sm:text-5xl">Venha conhecer.</h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Conheça o nosso espaço e venha almoçar com a gente.
+              </p>
+            </div>
+            <div className="mx-auto w-full max-w-[340px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+              <video
+                className="aspect-[9/16] w-full rounded-2xl bg-foreground object-contain"
+                controls
+                playsInline
+                preload="none"
+                poster="/venha-conhecer.webp"
+                aria-label="Vídeo de apresentação do Valdo's Restaurante"
+                width={540}
+                height={960}
+              >
+                <source src="/venha-conhecer.mp4" type="video/mp4" />
+                Seu navegador não suporta a reprodução deste vídeo.
+              </video>
+            </div>
+            <div className="lg:col-start-1 lg:self-start">
+              <dl className="grid gap-6 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <dt className="font-semibold">Endereço</dt>
+                  <dd className="mt-1 text-muted-foreground">{ENDERECO}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Horário</dt>
+                  <dd className="mt-1 text-muted-foreground">{HORARIO_TEXTO}. Fechado aos domingos.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Telefone</dt>
+                  <dd className="mt-1">
+                    <a href={TEL_HREF} className="text-primary underline-offset-4 hover:underline">
+                      {TELEFONE}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <a href={ROTA_HREF} target="_blank" rel="noreferrer">
+                    <Navigation /> Abrir rota no Google Maps
                   </a>
-                </dd>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href={TEL_HREF}>
+                    <Phone /> Ligar
+                  </a>
+                </Button>
               </div>
-            </dl>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <a href={ROTA_HREF} target="_blank" rel="noreferrer">
-                  <Navigation /> Abrir rota no Google Maps
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={TEL_HREF}>
-                  <Phone /> Ligar
-                </a>
-              </Button>
             </div>
           </div>
         </section>
